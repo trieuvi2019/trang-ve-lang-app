@@ -11,6 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Sap xep thu muc (android, www)
+        run: |
+          mkdir -p android www
+          mv index.html www/
+          mv app capacitor-cordova-android-plugins gradle build.gradle capacitor.settings.gradle gradle.properties gradlew gradlew.bat settings.gradle variables.gradle android/
+          chmod +x android/gradlew
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - uses: actions/setup-java@v4
