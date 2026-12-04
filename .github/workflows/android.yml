@@ -1,0 +1,43 @@
+name: Android (AAB)
+on:
+  workflow_dispatch:
+    inputs:
+      upload_to_play:
+        description: "Tai thang len Google Play (nhanh Internal testing)"
+        type: boolean
+        default: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npx cap sync android
+      - name: Giai ma khoa ky
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/upload.keystore" >> $GITHUB_ENV
+      - name: Build AAB
+        working-directory: android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew bundleRelease -Pvc=${{ github.run_number }} -Pvn=1.0.${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trang-ve-lang-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+      - name: Day len Google Play
+        if: ${{ inputs.upload_to_play }}
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: vn.trangvelang.app
+          releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          track: internal
+          status: completed
