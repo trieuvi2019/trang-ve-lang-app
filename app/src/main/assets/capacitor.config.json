@@ -1,0 +1,12 @@
+{
+	"appId": "vn.trangvelang.app",
+	"appName": "Trạng Về Làng",
+	"webDir": "www",
+	"backgroundColor": "#dde4d8",
+	"ios": {
+		"contentInset": "never"
+	},
+	"android": {
+		"allowMixedContent": false
+	}
+}
