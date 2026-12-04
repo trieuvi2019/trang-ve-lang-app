@@ -1,0 +1,20 @@
+{
+  "name": "trang-ve-lang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trạng Về Làng - trò chơi dân gian Việt Nam",
+  "scripts": {
+    "sync": "cap sync",
+    "android": "cap open android",
+    "ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0"
+  }
+}
